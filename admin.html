@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>花花日记管理员</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <div class="admin-layout">
+        <header class="admin-header">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img">
+                <path d="M24 41c6.6-5.4 9.9-11.2 9.9-17.3C33.9 14.5 29.8 8 24 8s-9.9 6.5-9.9 15.7C14.1 29.8 17.4 35.6 24 41Z" fill="#6dbf6f" />
+                <path d="M24 8c4.1 4.6 6.1 9.8 6.1 15.7S28.1 35.1 24 41c-4.1-5.9-6.1-11.7-6.1-17.3S19.9 12.6 24 8Z" fill="#f7c35f" />
+                <path d="M24 41V17" stroke="#24533e" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <p class="eyebrow">Admin</p>
+              <h1 class="admin-title">访问审批</h1>
+              <p class="admin-subtitle">只有输入管理员密码后才能处理使用请求。</p>
+            </div>
+          </div>
+          <a class="ghost-button" href="/">返回主网站</a>
+        </header>
+
+        <section id="adminLoginPanel" class="admin-panel">
+          <form id="adminLoginForm" class="admin-login">
+            <label>
+              <span>管理员密码</span>
+              <input id="adminPasswordInput" type="password" autocomplete="current-password" placeholder="输入管理员密码" required />
+            </label>
+            <button class="primary-button" type="submit">进入管理员界面</button>
+            <p id="adminLoginHint" class="form-hint">管理员密码由本地服务端校验，不在主页面展示。</p>
+          </form>
+        </section>
+
+        <section id="adminPanel" class="admin-panel" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Requests</p>
+              <h2>使用请求</h2>
+            </div>
+            <button id="refreshRequestsButton" class="ghost-button" type="button">刷新</button>
+          </div>
+
+          <div class="admin-controls">
+            <button id="approveThisDeviceButton" class="secondary-button" type="button">允许本设备访问主网站</button>
+            <p id="adminStatus" class="form-hint">审批后，对方页面会自动检测并进入网站。</p>
+          </div>
+
+          <section class="admin-stats" aria-label="请求统计">
+            <article class="stat-card">
+              <span id="pendingCount">0</span>
+              <p>待处理</p>
+            </article>
+            <article class="stat-card">
+              <span id="approvedCount">0</span>
+              <p>已同意</p>
+            </article>
+            <article class="stat-card">
+              <span id="deniedCount">0</span>
+              <p>已拒绝</p>
+            </article>
+          </section>
+
+          <div id="requestList" class="request-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="admin.js"></script>
+  </body>
+</html>

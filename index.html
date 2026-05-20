@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>花花日记</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section id="lockScreen" class="lock-screen" aria-labelledby="lockTitle">
+      <div class="lock-card">
+        <div class="brand lock-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M24 41c6.6-5.4 9.9-11.2 9.9-17.3C33.9 14.5 29.8 8 24 8s-9.9 6.5-9.9 15.7C14.1 29.8 17.4 35.6 24 41Z" fill="#6dbf6f" />
+              <path d="M24 8c4.1 4.6 6.1 9.8 6.1 15.7S28.1 35.1 24 41c-4.1-5.9-6.1-11.7-6.1-17.3S19.9 12.6 24 8Z" fill="#f7c35f" />
+              <path d="M24 41V17" stroke="#24533e" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Private Garden</p>
+            <h1 id="lockTitle">花花日记</h1>
+          </div>
+        </div>
+
+        <form id="accessRequestForm" class="lock-form">
+          <label>
+            <span>你的称呼</span>
+            <input id="visitorNameInput" name="visitorNameInput" type="text" autocomplete="name" placeholder="例如 小王" required />
+          </label>
+          <label>
+            <span>申请说明</span>
+            <textarea id="requestNoteInput" name="requestNoteInput" rows="3" placeholder="可以写一句你是谁，方便管理员确认"></textarea>
+          </label>
+          <label>
+            <span>已有好友码（可选）</span>
+            <input id="claimCodeInput" name="claimCodeInput" type="text" placeholder="换了网址时填写旧好友码" autocomplete="off" />
+          </label>
+          <button id="requestAccessButton" class="primary-button" type="submit">发送使用请求</button>
+          <p id="requestStatus" class="form-hint">发送请求后，管理员同意才可以进入网站。</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="entryScreen" class="lock-screen entry-screen" aria-labelledby="entryTitle" hidden>
+      <div class="lock-card entry-gate-card">
+        <div class="brand lock-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M24 41c6.6-5.4 9.9-11.2 9.9-17.3C33.9 14.5 29.8 8 24 8s-9.9 6.5-9.9 15.7C14.1 29.8 17.4 35.6 24 41Z" fill="#6dbf6f" />
+              <path d="M24 8c4.1 4.6 6.1 9.8 6.1 15.7S28.1 35.1 24 41c-4.1-5.9-6.1-11.7-6.1-17.3S19.9 12.6 24 8Z" fill="#f7c35f" />
+              <path d="M24 41V17" stroke="#24533e" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Plant Log</p>
+            <h1 id="entryTitle">花花日记</h1>
+          </div>
+        </div>
+        <p class="entry-copy">记录每一天的生长、照片和好友动态。</p>
+        <button id="enterAppButton" class="primary-button" type="button">进入花花日记</button>
+      </div>
+    </section>
+
+    <div id="appShell" class="app-shell" hidden>
+      <aside class="sidebar" aria-label="用户与植物导航">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M24 41c6.6-5.4 9.9-11.2 9.9-17.3C33.9 14.5 29.8 8 24 8s-9.9 6.5-9.9 15.7C14.1 29.8 17.4 35.6 24 41Z" fill="#6dbf6f" />
+              <path d="M24 8c4.1 4.6 6.1 9.8 6.1 15.7S28.1 35.1 24 41c-4.1-5.9-6.1-11.7-6.1-17.3S19.9 12.6 24 8Z" fill="#f7c35f" />
+              <path d="M24 41V17" stroke="#24533e" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">Plant Log</p>
+            <h1>花花日记</h1>
+          </div>
+        </div>
+
+        <section class="side-section">
+          <div class="section-heading">
+            <h2>我的资料</h2>
+          </div>
+          <div id="myProfile" class="profile-card"></div>
+        </section>
+
+        <section class="side-section">
+          <div class="section-heading">
+            <h2>好友</h2>
+            <span id="friendCount" class="count-badge">0</span>
+          </div>
+          <form id="friendForm" class="compact-form">
+            <label for="friendCode">输入好友码</label>
+            <div class="inline-controls">
+              <input id="friendCode" name="friendCode" type="text" placeholder="例如 ABC-1234" autocomplete="off" />
+              <button type="submit" class="icon-button solid" aria-label="添加好友" title="添加好友">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M19 8v6M16 11h6" />
+                </svg>
+              </button>
+            </div>
+          </form>
+          <div id="friendList" class="friend-list"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">今天也要看看它们</p>
+            <h2 id="welcomeTitle">早上好</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="exportButton" class="ghost-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path d="M7 10l5 5 5-5" />
+                <path d="M12 15V3" />
+              </svg>
+              导出数据
+            </button>
+            <button id="resetButton" class="ghost-button danger" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18" />
+                <path d="M8 6V4h8v2" />
+                <path d="M19 6l-1 14H6L5 6" />
+              </svg>
+              重置演示
+            </button>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="植物概览">
+          <article class="stat-card">
+            <span id="statPlants">0</span>
+            <p>正在养护</p>
+          </article>
+          <article class="stat-card">
+            <span id="statEntries">0</span>
+            <p>打卡记录</p>
+          </article>
+          <article class="stat-card">
+            <span id="statStreak">0</span>
+            <p>连续天数</p>
+          </article>
+          <article class="stat-card">
+            <span id="statFriends">0</span>
+            <p>好友可见</p>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <section class="tool-panel checkin-panel" aria-labelledby="checkinTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Daily Check-in</p>
+                <h2 id="checkinTitle">今日打卡</h2>
+              </div>
+              <button id="addPlantButton" class="secondary-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                新增植物
+              </button>
+            </div>
+
+            <form id="checkinForm" class="checkin-form">
+              <div class="form-grid">
+                <label>
+                  <span>选择植物</span>
+                  <select id="plantSelect" name="plantSelect" required></select>
+                </label>
+                <label>
+                  <span>记录日期</span>
+                  <input id="entryDate" name="entryDate" type="date" required />
+                </label>
+                <label>
+                  <span>生长状态</span>
+                  <select id="moodSelect" name="moodSelect">
+                    <option value="新芽冒出">新芽冒出</option>
+                    <option value="叶片舒展">叶片舒展</option>
+                    <option value="准备开花">准备开花</option>
+                    <option value="需要观察">需要观察</option>
+                    <option value="状态稳定">状态稳定</option>
+                  </select>
+                </label>
+                <label>
+                  <span>高度 / cm</span>
+                  <input id="heightInput" name="heightInput" type="number" min="0" step="0.5" placeholder="可选" />
+                </label>
+              </div>
+
+              <label class="photo-drop" for="photoInput">
+                <input id="photoInput" name="photoInput" type="file" accept="image/*" />
+                <div id="photoPreview" class="photo-preview">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-5-5L5 21" />
+                  </svg>
+                  <span>上传今天的照片</span>
+                </div>
+              </label>
+
+              <label>
+                <span>观察笔记</span>
+                <textarea id="noteInput" name="noteInput" rows="4" placeholder="比如浇水、换盆、长出新叶、光照变化"></textarea>
+              </label>
+
+              <div class="form-actions">
+                <p id="formHint" class="form-hint">照片会自动压缩并保存在当前浏览器中。</p>
+                <button class="primary-button" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
+                  保存打卡
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="plants-panel" aria-labelledby="plantsTitle">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">My Plants</p>
+                <h2 id="plantsTitle">我的植物</h2>
+              </div>
+            </div>
+            <div id="plantCards" class="plant-cards"></div>
+          </section>
+        </div>
+
+        <section class="timeline-section" aria-labelledby="timelineTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Growth Timeline</p>
+              <h2 id="timelineTitle">成长时间线</h2>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="时间线筛选">
+              <button id="mineTab" class="active" type="button" role="tab" aria-selected="true">我的</button>
+              <button id="friendsTab" type="button" role="tab" aria-selected="false">好友</button>
+            </div>
+          </div>
+          <div id="timeline" class="timeline"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="plantDialog" class="modal">
+      <form method="dialog" id="plantForm">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">New Plant</p>
+            <h2>新增植物</h2>
+          </div>
+          <button class="icon-button" data-close-dialog="plantDialog" value="cancel" type="button" aria-label="关闭" title="关闭">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <label>
+          <span>植物昵称</span>
+          <input id="plantNameInput" name="plantNameInput" type="text" placeholder="例如 阳台小玫瑰" required />
+        </label>
+        <label>
+          <span>植物类型</span>
+          <select id="plantTypeSelect" name="plantTypeSelect"></select>
+        </label>
+        <label>
+          <span>位置</span>
+          <input id="plantLocationInput" name="plantLocationInput" type="text" placeholder="例如 南向阳台" />
+        </label>
+        <menu class="modal-actions">
+          <button class="ghost-button" data-close-dialog="plantDialog" value="cancel" type="button">取消</button>
+          <button class="primary-button" id="savePlantButton" value="default" type="button">保存植物</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="userDialog" class="modal">
+      <form method="dialog" id="userForm">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">New Gardener</p>
+            <h2 id="userDialogTitle">新增用户</h2>
+          </div>
+          <button class="icon-button" data-close-dialog="userDialog" value="cancel" type="button" aria-label="关闭" title="关闭">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <label>
+          <span>昵称</span>
+          <input id="userNameInput" name="userNameInput" type="text" placeholder="例如 小陈" required />
+        </label>
+        <label>
+          <span>一句状态</span>
+          <input id="userBioInput" name="userBioInput" type="text" placeholder="例如 今年想把阳台养满" />
+        </label>
+        <menu class="modal-actions">
+          <button class="ghost-button" data-close-dialog="userDialog" value="cancel" type="button">取消</button>
+          <button class="primary-button" id="saveUserButton" value="default" type="button">保存用户</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

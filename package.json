@@ -1,0 +1,13 @@
+{
+  "name": "flower-diary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private flower diary website with approval-gated access, friends, plants, photos, and check-ins.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check app.js && node --check admin.js"
+  }
+}
